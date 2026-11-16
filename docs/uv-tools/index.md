@@ -37,6 +37,23 @@ The main quad body is straightened into a clean rectangular UV grid while the ca
 
 ![Cylinder Unwrap](../assets/gifs/uv/cylinder-unwrap.gif){ .media-center .media-medium }
 
+## UV Unfold Axis
+
+Conformally unfolds selected UVs along one axis while keeping the other UV coordinate fixed. Unlike strip-only straightening tools, it uses a triangle-based solver that works on quads, triangles and n-gons without modifying the mesh topology.
+
+In **Mesh Edit Mode**, select the UVs you want to adjust, then choose **H3D Toolkit → UV → UV Tools → UV Unfold Axis**. The operator is directly below **Box Unwrap** and **Cylinder Unwrap**.
+
+In the operator's **Adjust Last Operation** panel, set:
+
+- **Unfold Axis:** X (U) moves horizontal UV coordinates while keeping V fixed; Y (V) moves vertical UV coordinates while keeping U fixed.
+- **Strength:** Blends between the original layout and unfolded result (0–1).
+- **Shape Preservation:** Optional soft anchoring to the original UV locations (0–1).
+- **Solver Iterations:** Maximum iterations used by the conformal solver.
+- **Preserve Pinned UVs:** Keeps pinned UVs in place.
+- **Prevent Flips:** Reduces the adjustment if it would invert previously valid UV triangles.
+
+Supports multiple meshes in Edit Mode, preserves UV seams/island boundaries, and leaves the non-selected or pinned UVs fixed. Extremely constrained layouts may limit the amount of unfolding when flip prevention is enabled.
+
 ## Grid Layout
 
 Preserves repeating-object UVs and arranges them into a clean layout.

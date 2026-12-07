@@ -52,6 +52,8 @@ In the operator's **Adjust Last Operation** panel, set:
 - **Preserve Pinned UVs:** Keeps pinned UVs in place.
 - **Prevent Flips:** Reduces the adjustment if it would invert previously valid UV triangles.
 
+  ![Unfold_Axis](../assets/gifs/uv/unfold-axis.gif){ .media-center .media-medium }
+
 Supports multiple meshes in Edit Mode, preserves UV seams/island boundaries, and leaves the non-selected or pinned UVs fixed. Extremely constrained layouts may limit the amount of unfolding when flip prevention is enabled.
 
 ## Grid Layout

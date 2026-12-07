@@ -6,6 +6,8 @@ Curve-based modelling, conversion and deformation utilities.
 
 Adds a Geometry Nodes modifier that allows an edge or curve to be resampled through modifier controls.
 
+The bundled Geometry Nodes group was refreshed in H3D Toolkit **1.1.77**. Running the operator on an existing Blender project also upgrades modifiers using the previous `Resample Curve/Edge` group; matching modifier input settings are carried over where possible.
+
 ![Curve Deform Verts](../assets/gifs/curve/resample-edges-curves.gif)
 
 ## Edge/Curve Pipe
@@ -15,6 +17,8 @@ Adds a Geometry Nodes modifier that turns an edge or curve into a tube or pipe.
 ![Edge/Curve Pipe](../assets/images/curve/edge-curve-pipe.png)
 
 The generated pipe includes automatic UVs and can use a custom profile.
+
+The bundled `EdgePipe` Geometry Nodes group was refreshed in H3D Toolkit **1.1.77**. Running the operator in an existing Blender project upgrades modifiers using the previous group, preserving matching modifier input settings where possible. Old node groups remain in the project if other data still references them.
 
 ## Separate By Loose Parts
 

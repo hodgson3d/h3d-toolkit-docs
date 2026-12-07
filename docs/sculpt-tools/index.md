@@ -18,4 +18,10 @@ Separates geometry by loose parts while preserving Multiresolution sculpt data t
 
 ## Conform Shape
 
-Applies **Conform Shape** to all selected Multiresolution modifiers.
+Runs Blender's native **Multiresolution → Shape → Conform Base** operation on all selected mesh objects that have a Multiresolution modifier.
+
+This conforms the base mesh to the multires displacement **without** the extra subdivision heuristic used by **Apply Base**. It corresponds to `bpy.ops.object.multires_base_apply(..., apply_heuristic=False)`.
+
+> **Fixed in H3D Toolkit 1.1.79:** Earlier versions unintentionally called **Apply Base** (the operator's default) instead of **Conform Base**. Update to 1.1.79 or newer for the corrected behavior.
+
+Objects without a Multiresolution modifier are skipped.

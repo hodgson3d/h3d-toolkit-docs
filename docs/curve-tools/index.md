@@ -12,13 +12,11 @@ The bundled Geometry Nodes group was refreshed in H3D Toolkit **1.1.77**. Runnin
 
 ## Edge/Curve Pipe
 
-Adds a Geometry Nodes modifier that turns an edge or curve into a tube or pipe.
+Creates pipes from selected mesh edges or curves using Geometry Nodes, with automatic UVs and an optional custom profile.
 
 ![Edge/Curve Pipe](../assets/images/curve/edge-curve-pipe.png)
 
-The generated pipe includes automatic UVs and can use a custom profile.
-
-The bundled `EdgePipe` Geometry Nodes group was updated again in H3D Toolkit **1.1.78** using the `CurveToMesh_1_3.blend` asset (Blender **5.3+**). Running the operator in an existing Blender project upgrades modifiers using the previous group, preserving matching modifier input settings where possible. Old node groups remain in the project if other data still references them.
+Updated Geometry Nodes asset in **v1.1.85**.
 
 ## Separate By Loose Parts
 

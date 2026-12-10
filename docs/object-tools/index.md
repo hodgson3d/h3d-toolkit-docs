@@ -76,7 +76,9 @@ Select any linked mesh object in **Object Mode**, then choose **H3D Toolkit → 
 
 Two operation modes are available:
 
-- **Adjust Pivot:** Change the pivot position (Keep Existing, Geometry Bounds, 3D Cursor, or Local Offset), rotate the pivot axes, or multiply their object scale. Blender compensates by applying the inverse transform to the shared mesh coordinates, so the geometry remains in place. The 3D Cursor position is taken from the active object and converted into a matching local-space pivot for all copies.
+- **Adjust Pivot:** Set **Pivot Position** to Keep Existing, Geometry Bounds, 3D Cursor or Local Offset. Set **Pivot Rotation** independently to Keep Existing, Local Rotation or **3D Cursor** (added in **v1.1.82**). You can therefore match both the cursor's location and its orientation in one operation. **Axis Scale** adjusts the shared pivot scale as before. Blender applies the inverse of the shared pivot change to the mesh data, preserving original geometry positions for all linked copies.
+
+**Using the 3D Cursor:** Position and rotate the cursor, select any linked copy as the active object, and run **Linked Instance Transform → Adjust Pivot**. Set **Pivot Position = 3D Cursor** and/or **Pivot Rotation = 3D Cursor**. The **active copy** takes the cursor's chosen position and/or world-space orientation. Other linked copies receive the equivalent local-basis change, **not** the same cursor world location, so they remain distributed around the scene. The active copy's existing scale is preserved unless Axis Scale is changed.
 - **Apply Active Rotation/Scale:** Bake the active object's rotation and/or scale into the shared mesh while updating all linked objects to maintain their current world-space mesh placements.
 
 The tool transforms mesh shape keys as well as base vertices. It creates a single undo step and includes a dialog for its options.
@@ -85,7 +87,7 @@ The tool transforms mesh shape keys as well as base vertices. It creates a singl
 
     This operator supports **real mesh objects sharing one mesh datablock** (typically `Alt + D` linked duplicates). It does **not** directly compensate Geometry Nodes instances or Collection Instance empties.
 
-    Parent/child relationships, animation, and constraints can change how objects are evaluated, so the operator refuses these setups rather than risking an incorrect result. Similarly, a combination of non-uniform instance scales and pivot-axis rotations may require shear that Blender object transforms cannot store; the operator rejects such cases.
+    Parent/child relationships, animation, and constraints can change how objects are evaluated, so the operator refuses these setups rather than risking an incorrect result. Similarly, a combination of non-uniform instance scales and pivot-axis rotations (including cursor alignment) may require shear that Blender object transforms cannot store; the operator rejects such cases. For cursor rotation, the active copy must not have negative/mirrored scale.
 
     Mesh coordinates are preserved in world space; **origins are intentionally allowed to move**. Some modifiers (particularly those depending on local coordinate systems) may evaluate differently after rebasing. Test on a duplicate or saved version of the scene when using modifier-heavy assets.
 

@@ -68,3 +68,26 @@ Unlike matching Blender's ordinary local bounding boxes, OBB Match searches for 
 
 ![OBB-match](../assets/gifs/obb-match.gif){ .media-center .media-medium }
 
+## Linked Instance Transform
+
+Changes the **local axes, origin/pivot position and object scale** of meshes duplicated with **Alt + D** without changing their base mesh positions in world space.
+
+Select any linked mesh object in **Object Mode**, then choose **H3D Toolkit → Object → Linked Instance Transform**. The operator automatically finds **every object sharing the same mesh datablock**, even unselected instances or linked copies in other scenes.
+
+Two operation modes are available:
+
+- **Adjust Pivot:** Change the pivot position (Keep Existing, Geometry Bounds, 3D Cursor, or Local Offset), rotate the pivot axes, or multiply their object scale. Blender compensates by applying the inverse transform to the shared mesh coordinates, so the geometry remains in place. The 3D Cursor position is taken from the active object and converted into a matching local-space pivot for all copies.
+- **Apply Active Rotation/Scale:** Bake the active object's rotation and/or scale into the shared mesh while updating all linked objects to maintain their current world-space mesh placements.
+
+The tool transforms mesh shape keys as well as base vertices. It creates a single undo step and includes a dialog for its options.
+
+!!! warning "Supported instance types and limitations"
+
+    This operator supports **real mesh objects sharing one mesh datablock** (typically `Alt + D` linked duplicates). It does **not** directly compensate Geometry Nodes instances or Collection Instance empties.
+
+    Parent/child relationships, animation, and constraints can change how objects are evaluated, so the operator refuses these setups rather than risking an incorrect result. Similarly, a combination of non-uniform instance scales and pivot-axis rotations may require shear that Blender object transforms cannot store; the operator rejects such cases.
+
+    Mesh coordinates are preserved in world space; **origins are intentionally allowed to move**. Some modifiers (particularly those depending on local coordinate systems) may evaluate differently after rebasing. Test on a duplicate or saved version of the scene when using modifier-heavy assets.
+
+    The extension remains installable in **Blender 5.2+**, with newer features primarily developed for Blender 5.3.
+

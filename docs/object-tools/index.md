@@ -70,8 +70,9 @@ Unlike matching Blender's ordinary local bounding boxes, OBB Match searches for 
 
 ## Linked Instance Transform
 
-Adjust the pivot, rotation and scale of linked mesh duplicates (`Alt+D`) without moving their visible geometry. Select one linked object to update all copies sharing its mesh.
+Adjust the pivot, rotation and scale of linked mesh duplicates (`Alt+D`) without moving their geometry, **even when the copies have different non-uniform scales**. Select one copy to update all objects sharing its mesh.
 
-- **Adjust Pivot:** Set the pivot location (including 3D Cursor or bounding-box centre), rotation (including 3D Cursor) and scale.
-- **Apply Active Rotation/Scale:** Apply the active object's rotation and/or scale to all linked copies while preserving their positions.
+- **Adjust Pivot:** Set the pivot location, rotation (including 3D Cursor) and scale.
+- **Apply Active Rotation/Scale:** Apply the active object's rotation or scale across linked copies.
 
+When needed, the tool adds a small compensation Empty to preserve the exact result.
